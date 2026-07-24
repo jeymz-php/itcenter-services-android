@@ -1,0 +1,626 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:scaleType="centerCrop"
+        android:src="@drawable/ucc_south"
+        android:contentDescription="Background" />
+
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@drawable/photo_overlay" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="20dp"
+            android:gravity="center_vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/card_white_rounded"
+                android:orientation="vertical"
+                android:padding="24dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Create Your Account"
+                    android:textColor="@color/gray800"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:layout_marginBottom="20dp"
+                    android:text="Fill in your details to get started"
+                    android:textColor="@color/gray400"
+                    android:textSize="13sp" />
+
+                <!-- STEP PROGRESS INDICATOR -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="22dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvStep1Circle"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:background="@drawable/step_circle_active"
+                        android:gravity="center"
+                        android:text="1"
+                        android:textColor="@color/white"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="2dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="@color/gray200" />
+
+                    <TextView
+                        android:id="@+id/tvStep2Circle"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:background="@drawable/step_circle_inactive"
+                        android:gravity="center"
+                        android:text="2"
+                        android:textColor="@color/gray600"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="2dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="@color/gray200" />
+
+                    <TextView
+                        android:id="@+id/tvStep3Circle"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:background="@drawable/step_circle_inactive"
+                        android:gravity="center"
+                        android:text="3"
+                        android:textColor="@color/gray600"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="2dp"
+                        android:layout_weight="1"
+                        android:layout_marginHorizontal="3dp"
+                        android:background="@color/gray200" />
+
+                    <TextView
+                        android:id="@+id/tvStep4Circle"
+                        android:layout_width="30dp"
+                        android:layout_height="30dp"
+                        android:background="@drawable/step_circle_inactive"
+                        android:gravity="center"
+                        android:text="4"
+                        android:textColor="@color/gray600"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvError"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="14dp"
+                    android:background="#FFF5F5"
+                    android:padding="12dp"
+                    android:textColor="@color/red"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <!-- ══════════ STEP 1: Personal Info ══════════ -->
+                <LinearLayout
+                    android:id="@+id/layoutStep1"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="visible">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Profile Picture (Optional)"
+                        android:textColor="@color/gray700"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:id="@+id/layoutPhotoPicker"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="18dp"
+                        android:background="@color/gray100"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
+
+                        <ImageView
+                            android:id="@+id/ivProfilePreview"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/circle_placeholder_bg"
+                            android:padding="12dp"
+                            android:scaleType="centerCrop"
+                            android:src="@android:drawable/ic_menu_camera"
+                            android:contentDescription="Profile picture" />
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Click to upload photo"
+                                android:textColor="@color/gray800"
+                                android:textSize="13sp"
+                                android:textStyle="bold" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="JPG, PNG or WEBP — Max 2MB"
+                                android:textColor="@color/gray400"
+                                android:textSize="10sp" />
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <TextView style="@style/FieldLabel" android:text="ID Number" />
+                    <EditText
+                        android:id="@+id/etIdNumber"
+                        style="@style/FieldInput"
+                        android:hint="Enter 8-digit ID number"
+                        android:inputType="number"
+                        android:maxLength="8" />
+
+                    <TextView style="@style/FieldLabel" android:text="First Name" />
+                    <EditText
+                        android:id="@+id/etFirstName"
+                        style="@style/FieldInput"
+                        android:hint="First name"
+                        android:inputType="textPersonName" />
+
+                    <TextView style="@style/FieldLabel" android:text="Last Name" />
+                    <EditText
+                        android:id="@+id/etLastName"
+                        style="@style/FieldInput"
+                        android:hint="Last name"
+                        android:inputType="textPersonName" />
+
+                </LinearLayout>
+
+                <!-- ══════════ STEP 2: Account Info ══════════ -->
+                <LinearLayout
+                    android:id="@+id/layoutStep2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView style="@style/FieldLabel" android:text="Email Address" />
+                    <EditText
+                        android:id="@+id/etEmail"
+                        style="@style/FieldInput"
+                        android:hint="Enter your email address"
+                        android:inputType="textEmailAddress" />
+
+                    <TextView style="@style/FieldLabel" android:text="Campus" />
+                    <Spinner
+                        android:id="@+id/spinnerCampus"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="16dp"
+                        android:background="@color/gray100"
+                        android:padding="12dp" />
+
+                    <TextView style="@style/FieldLabel" android:text="I am a" />
+                    <Spinner
+                        android:id="@+id/spinnerUserType"
+                        android:layout_width="match_parent"
+                        android:layout_height="52dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="4dp"
+                        android:background="@color/gray100"
+                        android:padding="12dp" />
+
+                </LinearLayout>
+
+                <!-- ══════════ STEP 3: Security & Confirm ══════════ -->
+                <LinearLayout
+                    android:id="@+id/layoutStep3"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView style="@style/FieldLabel" android:text="Password" />
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@color/gray100">
+
+                        <EditText
+                            android:id="@+id/etPassword"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@null"
+                            android:hint="8+, Uppercase, Number, Symbol"
+                            android:inputType="textPassword"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="44dp"
+                            android:textSize="13sp" />
+
+                        <ImageView
+                            android:id="@+id/ivTogglePassword"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center_vertical|end"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_eye_off"
+                            android:contentDescription="Show password" />
+                    </FrameLayout>
+
+                    <!-- PASSWORD STRENGTH METER -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="6dp"
+                        android:orientation="horizontal">
+
+                        <View android:id="@+id/segStrength1" style="@style/StrengthSegment" />
+                        <View android:id="@+id/segStrength2" style="@style/StrengthSegment" />
+                        <View android:id="@+id/segStrength3" style="@style/StrengthSegment" />
+                        <View
+                            android:id="@+id/segStrength4"
+                            android:layout_width="0dp"
+                            android:layout_height="5dp"
+                            android:layout_weight="1"
+                            android:background="@drawable/strength_segment_bg" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:id="@+id/tvStrengthLabel"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="14dp"
+                        android:text=" "
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <!-- PASSWORD REQUIREMENTS CHECKLIST -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="18dp"
+                        android:background="@color/gray100"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginBottom="6dp"
+                            android:text="Password Requirements"
+                            android:textColor="@color/gray700"
+                            android:textSize="11sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:id="@+id/reqLength"
+                            style="@style/RequirementRow"
+                            android:text="○  At least 8 characters" />
+
+                        <TextView
+                            android:id="@+id/reqUppercase"
+                            style="@style/RequirementRow"
+                            android:text="○  One uppercase letter (A–Z)" />
+
+                        <TextView
+                            android:id="@+id/reqNumber"
+                            style="@style/RequirementRow"
+                            android:text="○  One number (0–9)" />
+
+                        <TextView
+                            android:id="@+id/reqSymbol"
+                            style="@style/RequirementRow"
+                            android:text="○  One symbol (@$!%*#?&amp;)" />
+
+                    </LinearLayout>
+
+                    <TextView style="@style/FieldLabel" android:text="Confirm Password" />
+                    <FrameLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="6dp"
+                        android:layout_marginBottom="18dp"
+                        android:background="@color/gray100">
+
+                        <EditText
+                            android:id="@+id/etConfirmPassword"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:background="@null"
+                            android:hint="Re-enter your password"
+                            android:inputType="textPassword"
+                            android:paddingStart="14dp"
+                            android:paddingEnd="44dp"
+                            android:textSize="13sp" />
+
+                        <ImageView
+                            android:id="@+id/ivToggleConfirmPassword"
+                            android:layout_width="24dp"
+                            android:layout_height="24dp"
+                            android:layout_gravity="center_vertical|end"
+                            android:layout_marginEnd="12dp"
+                            android:src="@drawable/ic_eye_off"
+                            android:contentDescription="Show password" />
+                    </FrameLayout>
+
+                    <!-- TERMS NOTE -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="12dp"
+                        android:background="@drawable/note_box_bg"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="ℹ️"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:text="Click Terms &amp; Conditions and Data Privacy Policy first before checking the box below."
+                            android:textColor="@color/g700"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <CheckBox
+                            android:id="@+id/cbTerms"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:enabled="false" />
+
+                        <TextView
+                            android:id="@+id/tvTermsText"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:text="I agree to the Terms &amp; Conditions and Data Privacy Policy"
+                            android:textColor="@color/gray600"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- ══════════ STEP 4: Review ══════════ -->
+                <LinearLayout
+                    android:id="@+id/layoutStep4"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:text="Review Your Details"
+                        android:textColor="@color/gray800"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:text="Please check everything below before creating your account."
+                        android:textColor="@color/gray400"
+                        android:textSize="12sp" />
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="16dp"
+                        android:background="@color/gray100"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
+
+                        <ImageView
+                            android:id="@+id/ivReviewPhoto"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:background="@drawable/circle_placeholder_bg"
+                            android:padding="12dp"
+                            android:scaleType="centerCrop"
+                            android:src="@android:drawable/ic_menu_camera"
+                            android:contentDescription="Profile picture preview" />
+
+                        <TextView
+                            android:id="@+id/tvReviewPhotoStatus"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:text="No photo selected"
+                            android:textColor="@color/gray600"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="18dp"
+                        android:background="@color/gray100"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <TextView style="@style/ReviewLabel" android:text="ID Number" />
+                        <TextView android:id="@+id/tvReviewIdNumber" style="@style/ReviewValue" />
+
+                        <View style="@style/ReviewDivider" />
+
+                        <TextView style="@style/ReviewLabel" android:text="Full Name" />
+                        <TextView android:id="@+id/tvReviewName" style="@style/ReviewValue" />
+
+                        <View style="@style/ReviewDivider" />
+
+                        <TextView style="@style/ReviewLabel" android:text="Email Address" />
+                        <TextView android:id="@+id/tvReviewEmail" style="@style/ReviewValue" />
+
+                        <View style="@style/ReviewDivider" />
+
+                        <TextView style="@style/ReviewLabel" android:text="Campus" />
+                        <TextView android:id="@+id/tvReviewCampus" style="@style/ReviewValue" />
+
+                        <View style="@style/ReviewDivider" />
+
+                        <TextView style="@style/ReviewLabel" android:text="Account Type" />
+                        <TextView
+                            android:id="@+id/tvReviewUserType"
+                            style="@style/ReviewValue"
+                            android:layout_marginBottom="0dp" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginBottom="4dp"
+                        android:background="@drawable/note_box_bg"
+                        android:orientation="horizontal"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="✓"
+                            android:textColor="@color/g600"
+                            android:textSize="14sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:layout_marginStart="8dp"
+                            android:text="Your account will be pending IT Center approval after creation. You'll be notified once it's active."
+                            android:textColor="@color/g700"
+                            android:textSize="11sp" />
+                    </LinearLayout>
+
+                </LinearLayout>
+
+                <!-- NAV BUTTONS -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:orientation="horizontal">
+
+                    <Button
+                        android:id="@+id/btnBack"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="1"
+                        android:layout_marginEnd="8dp"
+                        android:background="@drawable/button_outline_green"
+                        app:backgroundTint="@null"
+                        android:text="←  Back"
+                        android:textAllCaps="false"
+                        android:textColor="@color/g700"
+                        android:textSize="14sp"
+                        android:textStyle="bold"
+                        android:visibility="gone" />
+
+                    <Button
+                        android:id="@+id/btnNext"
+                        android:layout_width="0dp"
+                        android:layout_height="52dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/button_solid_green"
+                        app:backgroundTint="@null"
+                        android:text="Next  →"
+                        android:textAllCaps="false"
+                        android:textColor="@color/white"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+                <ProgressBar
+                    android:id="@+id/progressBar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginTop="14dp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvBackToLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:gravity="center"
+                    android:text="Already have an account? Log in"
+                    android:textColor="@color/g700"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+</FrameLayout>

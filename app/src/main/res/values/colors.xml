@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Greens -->
+    <color name="g900">#0A3323</color>
+    <color name="g800">#124530</color>
+    <color name="g700">#18633F</color>
+    <color name="g600">#1E7D4F</color>
+    <color name="g500">#249660</color>
+    <color name="g400">#2DB877</color>
+    <color name="g300">#5FCE9B</color>
+    <color name="g200">#A8E8CC</color>
+    <color name="g100">#E4F7EF</color>
+    <color name="g50">#F2FBF7</color>
+
+    <!-- Grays -->
+    <color name="gray100">#F0F4F2</color>
+    <color name="gray200">#DDE6E2</color>
+    <color name="gray300">#C5D5CF</color>
+    <color name="gray400">#8AA89F</color>
+    <color name="gray600">#4D6B61</color>
+    <color name="gray700">#3D5550</color>
+    <color name="gray800">#1E3530</color>
+
+    <color name="white">#FFFFFF</color>
+    <color name="red">#E53E3E</color>
+</resources>

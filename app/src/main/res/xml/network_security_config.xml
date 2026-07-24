@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <!-- 10.0.2.2 = your PC's localhost, as seen from the Android Emulator -->
+        <domain includeSubdomains="false">10.0.2.2</domain>
+
+        <!-- Replace with your PC's actual LAN IP for testing on a real phone.
+             Find it via `ipconfig` (Windows) → IPv4 Address. -->
+        <domain includeSubdomains="false">192.168.1.100</domain>
+        <domain includeSubdomains="false">192.168.0.211</domain>
+    </domain-config>
+</network-security-config>
